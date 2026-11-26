@@ -1,0 +1,20 @@
+<div class="container">
+    <div class="row">
+        <h1>Students List</h1>
+    </div>
+
+    <div class="row">
+        <div class="col-2 m-2" *ngFor="let student of studentList">
+            <div class="card">
+                <div class="card-body">
+                    <h3>{{student.firstName}} {{student.lastName}}</h3>
+                    <p>Roll Number: {{student.rollNumber}}</p>
+                    <p>Gender: {{student.gender}}</p>
+                    <button class="btn btn-danger mx-2 px-3">
+                      Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
