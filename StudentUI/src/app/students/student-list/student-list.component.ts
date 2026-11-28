@@ -13,15 +13,19 @@ export class StudentListComponent implements OnInit{
 
   studentList: Student[] = [];
 
-  constructor(private studentService:StudentService){}
+  constructor(private studentService:StudentService){}  
+
+  ngOnInit(): void {
+    this.loadStudent();
+  }
 
   loadStudent(){
-    this.studentService.getAllStudents().subscribe( res => {
+    this.studentService.getAllStudents().subscribe(res => {
       this.studentList = res;
     })
   }
 
-  ngOnInit(): void {
-    this.loadStudent();
+  onDelete(id:number){
+    this.studentService.deleteStudent(id).subscribe(() => this.loadStudent());
   }
 }

@@ -1,1 +1,70 @@
-<p>add-student works!</p>
+<div class="container mb-5">
+    <div class="row text-center">
+        <h3>Add New Student</h3>
+    </div>
+
+    <div class="row">
+        <div class="col-3"></div>
+        <div class="col-6 border rounded border-secondary border-1 p-3">
+            <form #studentForm="ngForm" (submit)="onSubmit(studentForm)">
+                <div class="form-group">
+                    <label for="fname">First Name*</label>
+                    <input type="text" name="fname" id="fname" class="form-control mt-2" [(ngModel)]="student.firstName" placeholder="Enter First Name" #fname="ngModel" required pattern="[A-Za-z]+">
+
+                    <div class="text-danger" *ngIf="fname.invalid && (fname.touched || studentForm.submitted)">
+                        <small *ngIf="fname.errors?.['required']">Firstname is required</small>
+                        <small *ngIf="fname.errors?.['pattern']">Only Alphabets are allowed</small>
+                    </div>
+                </div>
+
+                <div class="form-group mt-2">
+                    <label for="lname">Last Name</label>
+                    <input type="text" name="lname" id="lname" class="form-control mt-2" [(ngModel)]="student.lastName" placeholder="Enter Last Name" #lname="ngModel" required pattern="[A-Za-z]+">
+
+                    <div class="text-danger" *ngIf="lname.invalid && (lname.touched || studentForm.submitted)">                        
+                        <small *ngIf="lname.errors?.['required']">Last Name is Required</small>
+                        <small *ngIf="lname.errors?.['pattern']">Only Alphabets are allowed</small>
+                    </div>
+                </div>                
+
+                <div class="form-group mt-2">
+                    <label for="rno">Roll Number*</label>
+                    <input type="number" name="rno" id="rno" class="form-control mt-2" [(ngModel)]="student.rollNumber" placeholder="Enter Roll Number" #rno="ngModel" required min="1" max="999">
+
+                    <div class="text-danger" *ngIf="rno.invalid && (rno.touched || studentForm.submitted)">
+                        <small *ngIf="rno.errors?.['required']">Roll Number is required</small>
+                        <small *ngIf="rno.errors?.['min']">Roll Number must be greater than zero</small>
+                        <small *ngIf="rno.errors?.['max']">Roll Number must be less than 999</small>
+                    </div>
+                </div>
+
+                <div class="form-group mt-2"> 
+                    <label>Select Gender*</label>                   
+                    <div class="form-control mt-2">
+                        <div class="row">
+                            <div class="col-6">
+                                <input type="radio" name="gender" id="male" value="Male" class="form-check-input me-2" [(ngModel)]="student.gender" #gender="ngModel" required>
+                                <label for="male" class="form-check-label">Male</label>
+                            </div>
+
+                            <div class="col-6">
+                                <input type="radio" name="gender" id="female" value="Female" class="form-check-input me-2" [(ngModel)]="student.gender" required>
+                                <label for="female" class="form-check-label">Female</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-danger" *ngIf="gender.invalid && studentForm.submitted">
+                        <small *ngIf="gender.errors?.['required']">Gender is required</small>                        
+                    </div>
+                </div>
+
+                <div class="text-center mt-3">
+                    <button type="submit" class="btn btn-primary mx-3">Submit</button>
+                    <button type="reset" class="btn btn-secondary mx-3">Reset</button>
+                </div>
+            </form>
+        </div>
+        <div class="col-3"></div>
+    </div>
+</div>
