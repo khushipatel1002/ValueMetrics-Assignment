@@ -8,8 +8,9 @@ namespace StudentAPI.Models
         [Required]
         [MaxLength(50)]
         public string FirstName { get; set; } = string.Empty;
+        [Required]
         [MaxLength(50)]
-        public string? LastName { get; set; }
+        public string LastName { get; set; } = string.Empty;
         [Required]        
         [Range(1,999)]
         public int RollNumber { get; set; }

@@ -51,7 +51,7 @@ namespace StudentAPI.Controllers
             _db.Students.Remove(student);
             _db.SaveChanges();
 
-            return Ok("Student deleted successfully");
+            return Ok();
         }
     }
 }
